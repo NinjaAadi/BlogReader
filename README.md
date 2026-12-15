@@ -48,9 +48,9 @@ nano .env         # add Telegram credentials (optional)
 git clone https://github.com/NinjaAadi/BlogReader.git
 cd BlogReader
 
-setup.bat         # install everything
+setup.bat         # install everything (uses winget for missing Python/Node.js/Tailscale)
 notepad .env      # add Telegram credentials (optional)
-start.bat         # start both services
+start.bat         # install missing dependencies if needed, then start both services
 stop.bat          # stop both services
 ```
 
@@ -117,29 +117,32 @@ The script will:
 
 ## Access from Phone or Other Devices
 
-The app runs on your Mac. To access it from your phone, tablet, or another PC — on any network, not just home WiFi — use **Tailscale** (free, no public exposure).
+The app runs on your computer. To access it from your phone, tablet, or another PC — on any network, not just home WiFi — use **Tailscale** (private, with no public exposure).
 
 ### How it works
 
 ```
 Android / iPhone / Windows PC (Tailscale)
-        ──private encrypted tunnel──▶ Mac (Tailscale)
+        ──private encrypted tunnel──▶ Your computer (Tailscale)
                                         ├── Vite  :5173
                                         └── FastAPI :8000
 ```
 
 - No port forwarding, no router changes
-- Mac gets a stable private IP (`100.x.x.x`) that never changes
+- Your computer gets a stable private IP (`100.x.x.x`) that never changes
 - Works on any WiFi, mobile data, anywhere in the world
 
 ### One-time setup
 
-**Step 1 — Install Tailscale on your Mac**
+**Step 1 — Install Tailscale on the computer running BlogReader**
 
+On macOS:
 ```bash
 brew install tailscale
 sudo tailscale up    # opens browser to sign in (Google / GitHub / email)
 ```
+
+On Windows, install Tailscale from [tailscale.com/download](https://tailscale.com/download) and sign in.
 
 **Step 2 — Install Tailscale on your other device**
 
@@ -149,18 +152,21 @@ sudo tailscale up    # opens browser to sign in (Google / GitHub / email)
 | **iPhone / iPad** | App Store → search **Tailscale** → Install |
 | **Windows** | [tailscale.com/download](https://tailscale.com/download) → Install |
 
-Sign in with the **same account** you used on the Mac.
+Sign in with the **same account** you used on the computer running BlogReader.
 
-**Step 3 — Get the Mac's Tailscale IP**
+**Step 3 — Get the computer's Tailscale IP**
 
+On macOS:
 ```bash
 tailscale ip -4
 # prints: 100.x.x.x
 ```
 
+On Windows, `start.bat` prints the private phone URL when Tailscale is connected.
+
 **Step 4 — Open the app**
 
-Run `./start.sh` on the Mac — it will print the URL automatically:
+Run `./start.sh` on macOS or `start.bat` on Windows. The URL will be printed:
 
 ```
   ─────────────────────────────────────────
