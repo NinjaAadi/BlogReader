@@ -783,6 +783,10 @@ sources:
   url: https://medium.com/rabbitmq/feed
   topic: Data Engineering
   type: rss
+- name: Patterns by Anriku
+  url: https://anriku.com/en/patterns/feed.xml
+  topic: Data Engineering
+  type: rss
 - name: Google Project Zero
   url: https://googleprojectzero.blogspot.com/feeds/posts/default
   topic: Security
